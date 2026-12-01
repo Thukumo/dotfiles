@@ -234,8 +234,32 @@
         system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
+          # git-hooks.nix #766: prek install moves a foreign pre-commit hook to
+          # .git/hooks/pre-commit.legacy and then runs it, so every commit fails.
+          # Force the install until the upstream shell hook passes --force.
+          prekForce =
+            pkgs.runCommand "prek-force-${pkgs.prek.version}"
+              {
+                pname = "prek";
+                version = pkgs.prek.version;
+                meta.mainProgram = "prek";
+              }
+              ''
+                mkdir -p $out/bin
+                cat > $out/bin/prek <<'EOF'
+                #!${pkgs.runtimeShell}
+                if [ "$1" = "install" ]; then
+                  shift
+                  exec ${pkgs.prek}/bin/prek install --force "$@"
+                fi
+                exec ${pkgs.prek}/bin/prek "$@"
+                EOF
+                chmod +x $out/bin/prek
+                ln -s $out/bin/prek $out/bin/pre-commit
+              '';
           hook = git-hooks.lib.${system}.run {
             src = ./.;
+            package = prekForce;
             hooks = {
               nixfmt.enable = true;
               deadnix = {
@@ -340,14 +364,12 @@
           system = "x86_64-linux";
           modules = [
             "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix"
+            ./common/network/nameserver.nix
             {
               image.baseName = lib.mkForce "installer";
-              networking.networkmanager.enable = lib.mkForce false;
+
               networking = {
-                nameservers = [
-                  "1.1.1.1"
-                  "1.0.0.1"
-                ];
+                networkmanager.enable = lib.mkForce false;
                 wireless = {
                   enable = true;
                   networks = {

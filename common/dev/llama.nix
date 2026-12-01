@@ -236,6 +236,21 @@
         # repetitions (>= vs >); the goal plugin's plan schema uses maxLength: 2000.
         patches = [ ./llama-grammar-repetition.patch ];
         doCheck = false;
+        # The Prism fork predates the ui/lib/ui move and we use the API only, so
+        # skip the npm UI build instead of pulling upstream's UI dependency tree.
+        nativeBuildInputs = builtins.filter (
+          p:
+          !(builtins.elem (p.pname or "") [
+            "nodejs"
+            "npm-config-hook"
+          ])
+        ) _old.nativeBuildInputs;
+        npmDeps = "";
+        preConfigure = "";
+        cmakeFlags = _old.cmakeFlags ++ [
+          "-DLLAMA_BUILD_UI=OFF"
+          "-DLLAMA_USE_PREBUILT_UI=OFF"
+        ];
         npmDepsHash = "sha256-2Q7XhaLAArmviOLdQsNbYTfdyDE5pW9lR26cRHEVl9k=";
       });
       defaultBackend = if cfg.prismFork then prismBackend else nixpkgsBackend;
