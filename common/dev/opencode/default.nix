@@ -207,7 +207,12 @@ in
             };
             theme = {
               name = "stylix";
-              mode = "system";
+              # stylix の OpenCode テーマは light variant が base16 を反転した色
+              # (background=base06, text=base00) になっており、base16 自体が明暗を
+              # 持つため one-light では system がそれを選ぶと暗いテーマになる。
+              # dark variant はパレットそのままなので固定する。
+              # PR #2348 がマージされ light=dark になったら system に戻せる。
+              mode = "dark";
             };
           };
         };
