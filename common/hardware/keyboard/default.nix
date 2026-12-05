@@ -26,6 +26,11 @@ in
       KERNEL=="hidraw*", SUBSYSTEM=="hidraw", MODE="0666", TAG+="uaccess", TAG+="udev-acl"
     '';
 
+    # keyd は SIGTERM を exit(15) として処理する
+    systemd.services = lib.mkIf myConfig.keybind.enable {
+      keyd.serviceConfig.SuccessExitStatus = "15";
+    };
+
     services.keyd = {
       enable = myConfig.keybind.enable;
       keyboards.default = {
