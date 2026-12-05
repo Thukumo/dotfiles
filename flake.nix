@@ -10,7 +10,6 @@
 
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
-      # affinity-nix の dev 用 input を root へ寄せるためだけの input。
       # dev 用ツールのラッパーで本体ビルドには関与しないため follows して問題ない
       inputs.nixpkgs.follows = "nixpkgs";
     };
@@ -35,15 +34,6 @@
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    affinity-nix = {
-      url = "github:mrshmllow/affinity-nix";
-      # overlay 経由の利用ではパッケージがシステム側の pkgs でビルドされるため安全
-      inputs.nixpkgs.follows = "nixpkgs";
-      # dev 用 input も root へ集約（どちらも本体ビルドには使われない）
-      inputs.git-hooks.follows = "git-hooks";
-      inputs.treefmt-nix.follows = "treefmt-nix";
     };
 
     nixvim.url = "github:nix-community/nixvim";
