@@ -2,6 +2,7 @@
   config,
   myLib,
   lib,
+  pkgs,
   ...
 }:
 {
@@ -13,13 +14,11 @@
   config = lib.mkIf config.custom.hardware.tune.ksm.enable {
     hardware.ksm.enable = true;
     # https://github.com/cachyos/cachyos-pkgbuilds/tree/master/cachyos-ksm-settings
-    environment.etc."systemd/system/service.d/10-ksm.conf" =
-      lib.mkIf config.custom.hardware.tune.ksm.enableForAll
-        {
-          text = ''
-            [Service]
-            MemoryKSM=yes
-          '';
-        };
+    systemd.packages = lib.mkIf config.custom.hardware.tune.ksm.enableForAll [
+      (pkgs.writeTextDir "lib/systemd/system/service.d/10-ksm.conf" ''
+        [Service]
+        MemoryKSM=yes
+      '')
+    ];
   };
 }
