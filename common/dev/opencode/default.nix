@@ -153,6 +153,11 @@ in
               "auto" = true;
             };
 
+            # Firecrawl の keyless 検索が空結果になる問題を避けるため固定
+            "websearch" = {
+              "provider" = "parallel";
+            };
+
             "provider" = {
               "llama" = {
                 "npm" = "@ai-sdk/openai-compatible";
