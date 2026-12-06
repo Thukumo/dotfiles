@@ -34,6 +34,10 @@ in
       ];
       updater.enable = true;
       daemon.enable = true;
+      # On-access scanning of /home (browser and Electron caches rewrite
+      # constantly) with the default 10 threads bursts across several cores.
+      # Two threads keep real-time scans from dominating the CPU.
+      daemon.settings.MaxThreads = 2;
     };
 
     # clamdscan exit codes: 0 = clean, 1 = infected files found,
