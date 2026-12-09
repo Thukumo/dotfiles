@@ -18,6 +18,13 @@
           Name=Fcitx 5
           Hidden=true
         '';
+        # fcitx5-skk は dictionary_list に列挙した辞書しか読まない
+        xdg.dataFile."fcitx5/skk/dictionary_list".text = ''
+          type=file,file=$FCITX_CONFIG_DIR/skk/user.dict,mode=readwrite
+          type=file,file=${pkgs.skkDictionaries.l}/share/skk/SKK-JISYO.L,mode=readonly
+          type=file,file=${pkgs.skkDictionaries.ml}/share/skk/SKK-JISYO.ML,mode=readonly
+          type=file,file=${pkgs.skkDictionaries.emoji}/share/skk/SKK-JISYO.emoji,mode=readonly
+        '';
         i18n.inputMethod = {
           enable = true;
           type = "fcitx5";

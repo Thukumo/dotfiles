@@ -44,10 +44,28 @@ in
             TTYPath = "/dev/console";
           };
           script = ''
-            totp=$(${pkgs.tpm2-totp}/bin/tpm2-totp calculate 2>&1) || totp="CALCULATION FAILED"
+            totp=$(${pkgs.tpm2-totp}/bin/tpm2-totp calculate 2>/dev/null) || totp=""
+            [[ $totp =~ ^[0-9]+$ ]] || totp="CALCULATION FAILED"
 
-            # Single echo call for the entire box to minimize chance of interleaved logs
-            echo -e "\n\n\033[1;32m#################################################\n#                                               #\n#              TPM2 TOTP CALCULATE              #\n#                                               #\n#                    $totp                     #\n#                                               #\n#################################################\033[0m\n\n"
+            inner=47
+            printf -v rule '%*s' $((inner + 2)) ""
+            rule=''${rule// /#}
+
+            row() {
+              local text=$1 left
+              left=$(( (inner - ''${#text}) / 2 ))
+              (( left < 0 )) && left=0
+              printf '#%*s%s%*s#\n' "$left" "" "$text" $((inner - ''${#text} - left)) ""
+            }
+
+            printf '\n\n\033[1;32m'
+            printf '%s\n' "$rule"
+            row ""
+            row "TPM2 TOTP CALCULATE"
+            row ""
+            row "$totp"
+            row ""
+            printf '%s\033[0m\n\n' "$rule"
           '';
         };
         extraBin.tpm2-totp = "${pkgs.tpm2-totp}/bin/tpm2-totp";

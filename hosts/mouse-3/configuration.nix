@@ -21,6 +21,10 @@ _:
     hardware.keyboard.keybind.enable = false;
     security.clamav.realtime.enable = false;
     users."tsukumo" = {
+      network.dlna = {
+        enable = true;
+        mediaDirs = [ "V,Documents/mov" ];
+      };
       account.userConfig.linger = true;
       desktop.enable = false;
       dev = {
