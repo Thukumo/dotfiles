@@ -15,15 +15,15 @@ let
   # デスクトップ操作MCP。
   computerUseLinux = pkgs.stdenvNoCC.mkDerivation {
     pname = "computer-use-linux";
-    version = "0.7.60";
+    version = "0.7.67";
 
     src = pkgs.fetchurl {
-      url = "https://github.com/agent-sh/computer-use-linux/releases/download/v0.7.60/computer-use-linux-x86_64-unknown-linux-musl";
-      hash = "sha256-KvSekz7ZKdfLLV2mRIwG+mBkB3zhZFUYRzHWhbdpdMk=";
+      url = "https://github.com/agent-sh/computer-use-linux/releases/download/v0.7.67/computer-use-linux-x86_64-unknown-linux-musl";
+      hash = "sha256-F/NfNtk7vWIFR31UIKq1b4w/usfw+kExQisa6O3oUro=";
     };
     indicator = pkgs.fetchurl {
-      url = "https://github.com/agent-sh/computer-use-linux/releases/download/v0.7.60/computer-use-linux-indicator-x86_64-unknown-linux-musl";
-      hash = "sha256-8VXNUiMPrWAT8KbXADpclB7KOTIs0w/iKCXUSwbUIfA=";
+      url = "https://github.com/agent-sh/computer-use-linux/releases/download/v0.7.67/computer-use-linux-indicator-x86_64-unknown-linux-musl";
+      hash = "sha256-K8W7qhh9RMth1gjncyRD4Yg2n/ZhWJxB7Y3lWjKWYa4=";
     };
 
     dontUnpack = true;
@@ -47,12 +47,14 @@ let
   };
 
   # wtype は仮想キーボード、glib は AT-SPI の gsettings/gdbus 用。
+  # grim は niri 等 wlroots 系のスクリーンショット用（無いと gnome-shell 経由に落ちて niri で固まる）。
   computerUseLinuxWrapped = pkgs.writeShellScriptBin "computer-use-linux" ''
     export PATH="${
       lib.makeBinPath [
         pkgs.wtype
         pkgs.glib
         pkgs.dconf
+        pkgs.grim
       ]
     }:$PATH"
     export GSETTINGS_SCHEMA_DIR="${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}/glib-2.0/schemas"
