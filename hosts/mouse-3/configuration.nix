@@ -15,7 +15,7 @@ _:
   custom = {
     network = {
       mycelium.enable = true;
-      cloudflare-warp.enable = false;
+      cloudflare-warp.enable = true;
       ssh-server.enable = true;
     };
     hardware.keyboard.keybind.enable = false;
