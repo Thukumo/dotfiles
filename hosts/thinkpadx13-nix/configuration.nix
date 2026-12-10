@@ -119,12 +119,11 @@
     beesd = {
       hashTableSizeMB = 256;
     };
-    # 後で再インストールするときに有効にする:
-    # disko = {
-    #   diskName = "/dev/disk/by-id/nvme-SKHynix_HFS256GD9TNI-L2B0B_NY06N11541090762N";
-    #   swapSize = "10G";
-    # };
-    disko = null;
+    disko = {
+      diskName = "/dev/disk/by-id/nvme-SKHynix_HFS256GD9TNI-L2B0B_NY06N11541090762N";
+      swapSize = "12G";
+      luks.deviceName = "cryptroot";
+    };
     snapshot.enable = true;
   };
 
