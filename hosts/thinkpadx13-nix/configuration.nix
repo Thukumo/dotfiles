@@ -23,8 +23,6 @@
   #   "plugdev"
   # ];
   boot.kernelParams = [
-    "mem_encrypt=on"
-
     "pcie_aspm=force"
     "pcie_aspm.policy=powersave"
     "amdgpu.aspm=1"
