@@ -1,5 +1,5 @@
 # Custom Options Tree
-Generated on 2026-12-06 05:50:06
+Generated on 2026-12-11 19:06:49
 
 - **custom**
   - `defaultUser` (Default: `"tsukumo"`): Default user for desktop sessions and host-level user services
@@ -217,7 +217,7 @@ Generated on 2026-12-06 05:50:06
         - `mlock` (Default: `true`): Force system to keep model in RAM rather than swapping or compressing.
         - `models` (Default: `[]`): Models to serve ("owner/repo/file.gguf" or submodule)
         - `openclSupport` (Default: `false`) (Example: `true`): Whether to enable OpenCL GPU acceleration.
-        - `package` (Default: `"/nix/store/s6yshaagn0k96zdf6d2x8hq2a200n2yl-llama-cpp-1.1.0"`): llama-cpp package to use
+        - `package` (Default: `"/nix/store/3k14lz63wpx1zs96yhbv7xnzy6ka8i8p-llama-cpp-1.1.1"`): llama-cpp package to use
         - `port` (Default: `11434`): Port of the llama-server
         - `prismFork` (Default: `false`) (Example: `true`): Whether to enable PrismML fork of llama-cpp (required for Ternary Bonsai 2 PTQ1_0/PQ2_0).
         - `rocmSupport` (Default: `false`) (Example: `true`): Whether to enable ROCm GPU acceleration.
