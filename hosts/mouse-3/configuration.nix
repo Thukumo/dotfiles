@@ -19,7 +19,6 @@ _:
       ssh-server.enable = true;
     };
     hardware.keyboard.keybind.enable = false;
-    security.clamav.realtime.enable = false;
     users."tsukumo" = {
       network.dlna = {
         enable = true;
