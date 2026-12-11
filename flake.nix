@@ -241,6 +241,9 @@
                 chmod +x $out/bin/prek
                 ln -s $out/bin/prek $out/bin/pre-commit
               '';
+          # nixpkgs の更新で生成物の内容 (オプションの既定値や説明) が変わるため、
+          # flake.lock の更新でも生成系フックを実行する
+          generatedFiles = "\\.nix$|^flake\\.lock$";
           hook = git-hooks.lib.${system}.run {
             src = ./.;
             package = prekForce;
@@ -257,7 +260,7 @@
               };
               gen-docs = {
                 enable = true;
-                files = "\\.nix$";
+                files = generatedFiles;
                 require_serial = true;
                 name = "Generate documentation";
                 entry = "${
@@ -303,7 +306,7 @@
               };
               gen-secrets = {
                 enable = true;
-                files = "\\.nix$";
+                files = generatedFiles;
                 require_serial = true;
                 name = "Regenerate secrets.nix";
                 entry = "${
