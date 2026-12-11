@@ -32,7 +32,7 @@
       open = true;
     };
     environment.systemPackages = with pkgs; [
-      nvtopPackages.full
+      nvtop
     ];
     nix.settings = {
       extra-substituters = [ "https://cache.nixos-cuda.org" ];
