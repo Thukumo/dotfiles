@@ -85,19 +85,6 @@ in
       '';
     };
 
-    # This only skips syncfs in switch-to-configuration; it does not affect
-    # service startup. If you prefer not to set it system-wide, pass
-    # NIXOS_NO_SYNC=1 to the nixos-rebuild invocation instead.
-    # Avoid EIO: I/O errors during nixos-rebuild switch when rclamonacc is active.
-    # When rclamonacc monitors directories, it marks their parent mountpoints (which may include /).
-    # Under shared-filesystem setups (e.g. Btrfs subvolumes), syncfs("/nix/store") flushes all shared subvolumes,
-    # triggering sync on monitored files, which can block on rclamonacc scan timeouts and return EIO.
-    # Note: Bypassing syncfs sacrifices atomicity during switch. If a crash occurs mid-write, the new generation
-    # may be corrupted, but you can recover by booting into a previous generation from the boot menu and rebuilding.
-    environment.variables = lib.mkIf (myCfg.enable && myCfg.realtime.enable) {
-      NIXOS_NO_SYNC = "1";
-    };
-
     environment.persistence."/persist".directories = lib.mkIf myCfg.enable [
       {
         directory = "/var/lib/clamav";
