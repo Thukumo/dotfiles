@@ -838,11 +838,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1791132027,
-        "narHash": "sha256-o6IlbBwGliWoAn8dn9YXkOqJSlpCr1+h0l+/E3qmk+8=",
+        "lastModified": 1797142046,
+        "narHash": "sha256-UdjUqaa7VZ+1hr9M1ik/EUQpvM1TvwFnJa/i/K+mnyI=",
         "owner": "Thukumo",
         "repo": "nowplaying",
-        "rev": "bbeea1ea4f5a778b2b0ab45003e55c8548a2b979",
+        "rev": "8f17d5d5bf65042fd40b605e561267f4f7a2d618",
         "type": "github"
       },
       "original": {
