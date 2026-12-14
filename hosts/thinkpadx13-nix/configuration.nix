@@ -58,7 +58,6 @@
           steam.enable = true;
           prismLauncher.enable = true;
           localsend.enable = true;
-          blender.enable = true;
           sidra.enable = true;
           slack.enable = true;
         };
