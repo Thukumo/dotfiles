@@ -103,7 +103,7 @@ in
         if cfg.backend == "moonshine" then
           pkgs.writeShellScriptBin "voice-typing" ''
               export LC_ALL=C.UTF-8
-              STATE_DIR="''${XDG_STATE_HOME:-$HOME/.local}/moonshine-typing"
+              STATE_DIR="''${XDG_STATE_HOME:-$HOME/.local/state}/moonshine-typing"
               PID_FILE="$STATE_DIR/rec.pid"; PIPE="$STATE_DIR/stream.pipe"
               mkdir -p "$STATE_DIR"
             if [ -f "$PID_FILE" ]; then
@@ -158,7 +158,7 @@ in
                 '';
           in
           pkgs.writeShellScriptBin "voice-typing" ''
-            STATE_DIR="''${XDG_STATE_HOME:-$HOME/.local}/whisper-typing"
+            STATE_DIR="''${XDG_STATE_HOME:-$HOME/.local/state}/whisper-typing"
             REC_PID_FILE="$STATE_DIR/rec.pid"; REC_RAW="$STATE_DIR/recording.raw"; REC_WAV="$STATE_DIR/recording.wav"
             MODEL="${modelFile}"; LANG="${cfg.language}"
             mkdir -p "$STATE_DIR"
@@ -195,7 +195,7 @@ in
     in
     {
       home.persistence."/persist".directories = [
-        ".local/whisper-typing"
+        ".local/state/whisper-typing"
       ]
       ++ lib.optionals (cfg.backend != "moonshine") [ ".local/share/whisper" ]
       ++ lib.optionals (cfg.backend == "moonshine") [ ".cache/moonshine" ];
