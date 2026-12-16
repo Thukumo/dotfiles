@@ -66,7 +66,6 @@
         };
       };
       dev = {
-        gns3.enable = true;
         unityhub.enable = true;
         pi.enable = true;
         llama = {
