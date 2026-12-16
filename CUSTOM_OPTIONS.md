@@ -1,5 +1,5 @@
 # Custom Options Tree
-Generated on 2026-12-11 19:06:49
+Generated on 2026-12-16 22:36:54
 
 - **custom**
   - `defaultUser` (Default: `"tsukumo"`): Default user for desktop sessions and host-level user services
