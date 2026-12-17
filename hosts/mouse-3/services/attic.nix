@@ -164,9 +164,10 @@ in
     wantedBy = [ "multi-user.target" ];
     after = [ "atticd.service" ];
     # Wants, not Requires: a transient Attic failure must not prevent this
-    # oneshot from starting and retrying.
+    # oneshot from starting and retrying via the timer below.
     wants = [ "atticd.service" ];
-    startLimitIntervalSec = 0;
+    startLimitIntervalSec = 600;
+    startLimitBurst = 5;
 
     serviceConfig = {
       Type = "oneshot";
@@ -197,7 +198,8 @@ in
       "forgejo-bootstrap.service"
       "forgejo-import.service"
     ];
-    startLimitIntervalSec = 0;
+    startLimitIntervalSec = 600;
+    startLimitBurst = 5;
 
     serviceConfig = {
       Type = "oneshot";
@@ -263,6 +265,12 @@ in
           --data-binary @- \
           http://127.0.0.1:3000/api/v1/repos/tsukumo/dotfiles/actions/secrets/ATTIC_TOKEN >/dev/null
     '';
+  };
+
+  # Retry a failed bootstrap after the start limit is hit.
+  systemd.timers.atticd-bootstrap = {
+    wantedBy = [ "timers.target" ];
+    timerConfig.OnUnitInactiveSec = "15min";
   };
 
   systemd.timers.attic-ci-tokens = {

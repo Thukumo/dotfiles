@@ -110,12 +110,17 @@ let
       fi
     fi
 
+    # Forgejo's Git HTTP endpoints accept only Basic auth. The access token is
+    # the password; the username is ignored for token auth.
+    basic_auth="$(${pkgs.coreutils}/bin/printf '%s:%s' tsukumo "$admin_token" | \
+      ${pkgs.coreutils}/bin/base64 -w0)"
+
     # The token goes through the environment, not argv. The push is also safe
     # to retry when the marker was lost but the refs are unchanged.
     git_push() {
       GIT_CONFIG_COUNT=1 \
       GIT_CONFIG_KEY_0=http.extraHeader \
-      GIT_CONFIG_VALUE_0="Authorization: token $admin_token" \
+      GIT_CONFIG_VALUE_0="Authorization: Basic $basic_auth" \
         ${pkgs.git}/bin/git -C "$workdir/repo.git" "$@"
     }
     git_push push --all http://127.0.0.1:3000/tsukumo/dotfiles.git
@@ -168,15 +173,13 @@ let
       -H "@$auth_header" \
       http://127.0.0.1:3000/api/v1/repos/tsukumo/dotfiles/push_mirrors)"
 
-    mirror_error="$(printf '%s' "$mirrors" | ${pkgs.jq}/bin/jq -r --arg remote "$remote" \
-      '.[] | select(.remote_address == $remote) | .last_error // ""')"
-    if [ -n "$mirror_error" ]; then
-      echo "push mirror has an error: $mirror_error" >&2
-      exit 1
-    fi
-
     if printf '%s' "$mirrors" | ${pkgs.jq}/bin/jq -e --arg remote "$remote" \
       'any(.[]; .remote_address == $remote)' >/dev/null; then
+      mirror_error="$(printf '%s' "$mirrors" | ${pkgs.jq}/bin/jq -r --arg remote "$remote" \
+        '.[] | select(.remote_address == $remote) | .last_error // ""')"
+      if [ -n "$mirror_error" ]; then
+        echo "push mirror has an error (delete the mirror in Forgejo and restart forgejo-push-mirror after fixing credentials): $mirror_error" >&2
+      fi
       exit 0
     fi
 
