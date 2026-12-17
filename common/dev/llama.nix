@@ -288,6 +288,7 @@
             yamlFormat = pkgs.formats.yaml { };
             configFile = yamlFormat.generate "llama-swap-config.yaml" {
               healthCheckTimeout = 120;
+              globalTTL = 300;
               models = builtins.listToAttrs (
                 builtins.map (
                   m:
