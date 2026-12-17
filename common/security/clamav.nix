@@ -15,7 +15,7 @@ in
   ];
 
   options.custom.security.clamav = {
-    enable = myLib.mkEnabledOption "ClamAV";
+    enable = lib.mkEnableOption "ClamAV";
     realtime = {
       enable = myLib.mkEnabledOption "ClamAV real-time scanning";
     };
@@ -36,8 +36,8 @@ in
       daemon.enable = true;
       # On-access scanning of /home (browser and Electron caches rewrite
       # constantly) with the default 10 threads bursts across several cores.
-      # Two threads keep real-time scans from dominating the CPU.
-      daemon.settings.MaxThreads = 2;
+      # Four threads keep real-time scans from dominating the CPU.
+      daemon.settings.MaxThreads = 4;
     };
 
     # clamdscan exit codes: 0 = clean, 1 = infected files found,
@@ -74,8 +74,8 @@ in
     systemd.services.rclamonacc = lib.mkIf (myCfg.enable && myCfg.realtime.enable) {
       serviceConfig.ExecStartPre = pkgs.writeShellScript "wait-for-clamd-socket" ''
         for _ in {1..60}; do
-          if [ -S ${lib.escapeShellArg config.services.rclamonacc.settings.socket_path} ] \
-            && [ -s ${lib.escapeShellArg config.services.rclamonacc.settings.pid_path} ]; then
+          if [ -S ${lib.escapeShellArg config.services.rclamonacc.settings.socketPath} ] \
+            && [ -s ${lib.escapeShellArg config.services.rclamonacc.settings.pidPath} ]; then
             exit 0
           fi
           sleep 1

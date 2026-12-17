@@ -1,5 +1,5 @@
 # Custom Options Tree
-Generated on 2026-12-16 22:37:15
+Generated on 2026-12-18 02:18:07
 
 - **custom**
   - `defaultUser` (Default: `"tsukumo"`): Default user for desktop sessions and host-level user services
@@ -92,7 +92,7 @@ Generated on 2026-12-16 22:37:15
       - `path` (Default: `"/etc/age/key.txt"`): Path of the system age identity key
   - **security**
     - **clamav**
-      - `enable` (Default: `true`): Whether to enable ClamAV (enabled by default).
+      - `enable` (Default: `false`) (Example: `true`): Whether to enable ClamAV.
       - **realtime**
         - `enable` (Default: `true`): Whether to enable ClamAV real-time scanning (enabled by default).
     - **gaze** (Optional Submodule (null disables))
