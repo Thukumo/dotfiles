@@ -10,7 +10,7 @@ let
     This system runs NixOS. If a required development tool or package is not installed, use `nix shell nixpkgs#<package>` to provision and execute it.
     If a necessary repository is not available locally, you may clone it into /tmp/opencode and use it from there.
 
-    To finish tasks faster, use subagents for independent, parallelizable work: split broad code searches, separate investigations, and disjoint file edits across subagents, sending independent ones in parallel in a single message, and keep doing useful non-overlapping work yourself while they run. Skip subagents for small, sequential, or blocking steps and anything you can finish in one quick tool call, and never let multiple agents edit the same files.
+    To finish tasks faster, use subagents(opencode-go/deepseek-v4.1-flash) for independent, parallelizable work: split broad code searches, separate investigations, and disjoint file edits across subagents, sending independent ones in parallel in a single message, and keep doing useful non-overlapping work yourself while they run. Skip subagents for small, sequential, or blocking steps and anything you can finish in one quick tool call, and never let multiple agents edit the same files.
   '';
   agentsFile = builtins.toFile "opencode-agents.md" agentsContent;
 
@@ -144,6 +144,9 @@ in
 
             # セッション永続化: ファイルシステムスナップショットを有効化（undo/redo用）
             "snapshots" = true;
+
+            # セッションタイトルの生成にGPT-6 Lunaが使われており、OpenCode Goのアクティビティに表示されて気になるので変える
+            "agents"."title"."model" = "opencode-go/deepseek-v4.1-flash";
 
             "mcp"."servers"."desktop" = {
               "type" = "local";
