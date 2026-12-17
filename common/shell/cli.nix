@@ -5,7 +5,6 @@
     fastfetch
     gotop
     bluetui
-    zellij
     wev
 
     gdu
@@ -24,4 +23,11 @@
     hyperfine
   ];
 
+  programs.zellij = {
+    enable = true;
+    settings = {
+      show_startup_tips = false;
+      on_quit = "ask_detach";
+    };
+  };
 }
