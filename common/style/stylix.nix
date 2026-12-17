@@ -38,7 +38,7 @@ in
 
       sizes = {
         applications = 12;
-        terminal = 14;
+        terminal = 13;
         desktop = 14;
         popups = 12;
       };
