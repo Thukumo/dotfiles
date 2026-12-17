@@ -124,6 +124,11 @@ in
 
   # Offline runner registration. The admin user is created by
   # forgejo-bootstrap. Change the --scope below if the owner is not tsukumo.
+  systemd.timers.forgejo-runner-register = {
+    wantedBy = [ "timers.target" ];
+    timerConfig.OnUnitInactiveSec = "15min";
+  };
+
   systemd.services.forgejo-runner-register = {
     description = "Register the mouse-3 Forgejo Actions runner";
     wantedBy = [ "multi-user.target" ];
@@ -135,7 +140,8 @@ in
       "forgejo.service"
       "forgejo-bootstrap.service"
     ];
-    startLimitIntervalSec = 0;
+    startLimitIntervalSec = 600;
+    startLimitBurst = 5;
 
     path = with pkgs; [
       coreutils
