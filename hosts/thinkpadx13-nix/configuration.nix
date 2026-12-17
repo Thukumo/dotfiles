@@ -41,7 +41,7 @@
     network.cloudflare-warp.enable = true;
     users."tsukumo" = {
       network.dlna = {
-        enable = true;
+        enable = false;
         mediaDirs = [ "V,Documents/mov" ];
       };
       network.globalProtect.enable = true;
@@ -50,6 +50,7 @@
           discord.enable = true;
           google-chrome.enable = true;
           mattermost-desktop.enable = true;
+          libreoffice.enable = true;
           onlyoffice.enable = true;
           zoom.enable = true;
           gnome-disk-utility.enable = true;
@@ -57,15 +58,14 @@
           steam.enable = true;
           prismLauncher.enable = true;
           localsend.enable = true;
-          blender.enable = true;
           sidra.enable = true;
+          slack.enable = true;
         };
         voice-input = {
           language = "ja";
         };
       };
       dev = {
-        gns3.enable = true;
         unityhub.enable = true;
         pi.enable = true;
         llama = {

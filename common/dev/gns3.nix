@@ -17,6 +17,14 @@ in
 
   config = lib.mkIf (myLib.anyUser config (user: user.dev.gns3.enable)) {
     virtualisation.libvirtd.enable = true;
+
+    # libvirtd が machined.service を socket より先に起動すると switch 時の socket 起動が
+    # "Socket service ... already active, refusing" で失敗するため、socket を必須・先行にする
+    systemd.services.systemd-machined = {
+      requires = [ "systemd-machined.socket" ];
+      after = [ "systemd-machined.socket" ];
+    };
+
     programs.wireshark.enable = true;
 
     environment.systemPackages = with pkgs; [
