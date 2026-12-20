@@ -111,6 +111,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    blog = {
+      url = "github:Thukumo/blog";
+      # wasm-bindgen-cliあるから"nixpkgs"をfollowすると多分壊れる
+    };
   };
 
   outputs =
