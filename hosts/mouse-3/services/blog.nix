@@ -13,7 +13,7 @@
         image = "docker-archive:${inputs.blog.packages.x86_64-linux.image}";
         network = "host";
         volumes = [ "/persist/home/${config.custom.defaultUser}/Documents/blog:/data" ];
-        environment.LEPTOS_SITE_DIR = "127.0.0.1:8184";
+        environment.LEPTOS_SITE_ADDR = "127.0.0.1:8184";
       };
     };
   };
