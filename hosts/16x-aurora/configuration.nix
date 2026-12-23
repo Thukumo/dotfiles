@@ -24,7 +24,7 @@
       globalProtect.enable = true;
     };
     network.dlna = {
-      enable = false;
+      enable = true;
       mediaDirs = [ "V,Documents/mov" ];
     };
     desktop = {
