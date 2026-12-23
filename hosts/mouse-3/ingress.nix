@@ -87,13 +87,13 @@
         "blog.tsukumo.f5.si" = {
           listen = tunnelListener;
           locations."/" = {
+            proxyPass = "http://127.0.0.1:8184";
             extraConfig = ''
               if ($sit_rickroll) {
                 add_header Set-Cookie "sit_rickroll=1; Path=/; Max-Age=31536000; Secure; HttpOnly; SameSite=Lax" always;
                 add_header Cache-Control "no-store" always;
                 return 302 https://www.youtube.com/watch?v=dQw4w9WgXcQ;
               }
-              return 404;
             '';
           };
         };

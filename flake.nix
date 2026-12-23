@@ -107,10 +107,13 @@
 
     nowplaying = {
       url = "github:Thukumo/nowplaying";
-      # nixpkgs input がひとつだけで、version に依存しない API しか使わないため安全
-      inputs.nixpkgs.follows = "nixpkgs";
+      # nixpkgsの更新する度にビルド発生するのダルい
     };
 
+    blog = {
+      url = "github:Thukumo/blog";
+      # wasm-bindgen-cliあるから"nixpkgs"をfollowすると多分壊れる
+    };
   };
 
   outputs =
