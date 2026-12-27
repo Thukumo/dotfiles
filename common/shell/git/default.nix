@@ -41,6 +41,7 @@
     enable = true;
     settings = {
       disableStartupPopups = true;
+      update.method = "never";
     };
   };
 }
