@@ -94,6 +94,7 @@
   ];
 
   nix.settings = {
+    keep-outputs = true;
     substituters = [
       "https://tsukumo.cachix.org"
     ];

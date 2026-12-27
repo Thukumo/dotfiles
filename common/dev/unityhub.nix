@@ -20,12 +20,8 @@
       _:
       { pkgs, ... }:
       {
-        home.packages = [
-          (pkgs.unityhub.overrideAttrs (old: {
-            postInstall = (old.postInstall or "") + ''
-              ln -s ${old.src} $out/share/UnityHubSetup-${old.version}-amd64.deb
-            '';
-          }))
+        home.packages = with pkgs; [
+          unityhub
         ];
         home.persistence."/persist" = {
           directories = [
