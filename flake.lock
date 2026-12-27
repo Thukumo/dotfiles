@@ -96,11 +96,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797844664,
-        "narHash": "sha256-ogemSIuqBB7b1iMRTlBJlVC89noEFvBn6FX7amLlVIw=",
+        "lastModified": 1798377554,
+        "narHash": "sha256-ykEa5VsfJsBicwtqhd8E7GnhhP7DuZFxmvMAwYnegyE=",
         "owner": "Thukumo",
         "repo": "blog",
-        "rev": "5f5d7b780f09d14cf2880acf0fe513a4ebcf5781",
+        "rev": "74f9f8d8d3addb1ac49bdbffa74caffe1b1bd909",
         "type": "github"
       },
       "original": {
