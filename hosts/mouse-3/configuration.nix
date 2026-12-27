@@ -5,13 +5,6 @@ _:
 
   security.sudo-rs.wheelNeedsPassword = false;
 
-  services.journald.settings.Journal = {
-    Storage = "volatile";
-    RuntimeMaxUse = "64M";
-    RuntimeKeepFree = "64M";
-    MaxRetentionSec = "2days";
-  };
-
   custom = {
     network = {
       mycelium.enable = true;
