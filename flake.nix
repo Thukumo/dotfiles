@@ -83,12 +83,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # FlakeHub の tarball は locked URL と取得結果が一致せず Nix 2.25+ で落ちるため GitHub に固定。
+    # URL override は lock があっても毎回 GitHub API へ HEAD を問い合わせるため follows にする。
+    # upstream が flake-compat を GitHub 入力に変えたら削除。
+    flake-compat.url = "github:NixOS/flake-compat";
+
     winapps = {
       url = "github:winapps-org/winapps";
       inputs.nixpkgs.follows = "nixpkgs";
-      # FlakeHub の tarball は locked URL と取得結果が一致せず Nix 2.25+ で落ちるため GitHub に固定。
-      # upstream が flake-compat を GitHub 入力に変えたらこの override は削除。
-      inputs.flake-compat.url = "github:NixOS/flake-compat";
+      inputs.flake-compat.follows = "flake-compat";
     };
 
     sidra = {
