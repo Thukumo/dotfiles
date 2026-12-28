@@ -221,35 +221,11 @@
         system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
-          # git-hooks.nix #766: prek install moves a foreign pre-commit hook to
-          # .git/hooks/pre-commit.legacy and then runs it, so every commit fails.
-          # Force the install until the upstream shell hook passes --force.
-          prekForce =
-            pkgs.runCommand "prek-force-${pkgs.prek.version}"
-              {
-                pname = "prek";
-                version = pkgs.prek.version;
-                meta.mainProgram = "prek";
-              }
-              ''
-                mkdir -p $out/bin
-                cat > $out/bin/prek <<'EOF'
-                #!${pkgs.runtimeShell}
-                if [ "$1" = "install" ]; then
-                  shift
-                  exec ${pkgs.prek}/bin/prek install --force "$@"
-                fi
-                exec ${pkgs.prek}/bin/prek "$@"
-                EOF
-                chmod +x $out/bin/prek
-                ln -s $out/bin/prek $out/bin/pre-commit
-              '';
           # nixpkgs の更新で生成物の内容 (オプションの既定値や説明) が変わるため、
           # flake.lock の更新でも生成系フックを実行する
           generatedFiles = "\\.nix$|^flake\\.lock$";
           hook = git-hooks.lib.${system}.run {
             src = ./.;
-            package = prekForce;
             hooks = {
               nixfmt.enable = true;
               deadnix = {

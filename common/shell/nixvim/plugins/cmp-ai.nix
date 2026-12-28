@@ -26,22 +26,19 @@ in
       src = pkgs.fetchFromGitHub {
         owner = "tzachar";
         repo = "cmp-ai";
-        rev = "996c76519fa92abab8071e3a732f4c07265eb554";
-        hash = "sha256-XcXAtZYrWXoSp2wOPI3WJd2OqhoPpYT6CwrIEMYHGxU=";
+        rev = "2ca1411c11b27457af952e69534d10ae35d438ad";
+        hash = "sha256-ZwX5+zXBUTVbPjuRbeBWTCGO0UDFWD+crBC++lc2t0A=";
       };
-      postPatch = "patch -p1 < ${./cmp-ai-fim-infill.patch}";
       doCheck = false;
     };
 
     settings = {
       max_lines = 1000;
       run_on_every_keystroke = false;
-      provider = "OpenAI";
+      provider = "LlamaCpp";
       provider_options = {
-        url = "http://${cfg.host}:${toString cfg.port}/v1/chat/completions";
+        base_url = "http://${cfg.host}:${toString cfg.port}";
         model = fimModel.name;
-        api_key = "no-key";
-        fim = true;
         max_tokens = 128;
         temperature = 0.1;
       };
