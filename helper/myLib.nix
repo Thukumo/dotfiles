@@ -90,8 +90,6 @@ let
 in
 {
   inherit
-    mkImportChildren
-    isModuleFile
     mkImportSubdirs
     mkImportModules
     mkEnabledOption

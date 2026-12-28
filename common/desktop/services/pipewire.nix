@@ -5,7 +5,7 @@
 }:
 
 {
-  config = lib.mkIf config.custom.desktop.pipewire.enable {
+  config = lib.mkIf (config.custom.desktop.pipewire.enable && config.custom.desktop.anyEnabled) {
     security.rtkit.enable = true;
     services.pipewire = {
       enable = true;

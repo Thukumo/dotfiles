@@ -14,7 +14,7 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    boot.loader.systemd-boot.enable = lib.mkForce false;
+    boot.loader.systemd-boot.enable = lib.mkForce cfg.init;
 
     boot.lanzaboote = {
       enable = !cfg.init;

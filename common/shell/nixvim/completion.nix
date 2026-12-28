@@ -48,19 +48,19 @@ _:
           hl_group = "Comment";
         };
       };
-      # コマンドライン補完設定
-      cmdline = {
-        "/" = {
-          mapping.__raw = "cmp.mapping.preset.cmdline()";
-          sources = [ { name = "buffer"; } ];
-        };
-        ":" = {
-          mapping.__raw = "cmp.mapping.preset.cmdline()";
-          sources = [
-            { name = "path"; }
-            { name = "cmdline"; }
-          ];
-        };
+    };
+    # コマンドライン補完設定
+    cmdline = {
+      "/" = {
+        mapping.__raw = "cmp.mapping.preset.cmdline()";
+        sources = [ { name = "buffer"; } ];
+      };
+      ":" = {
+        mapping.__raw = "cmp.mapping.preset.cmdline()";
+        sources = [
+          { name = "path"; }
+          { name = "cmdline"; }
+        ];
       };
     };
   };

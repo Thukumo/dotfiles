@@ -11,7 +11,7 @@ in
   config = lib.mkIf anyUserEnabled {
     programs.localsend = {
       enable = true;
-      openFirewall = true;
+      # programs.localsend の openFirewall は既定で true
     };
   };
 }

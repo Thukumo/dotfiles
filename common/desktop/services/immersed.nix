@@ -12,7 +12,10 @@
     in
     lib.mkIf isEnabled {
       nixpkgs.config.allowUnfreePackages = [ pkgs.immersed.pname ];
-      programs.immersed.enable = true;
+      programs.immersed = {
+        enable = true;
+        openFirewall = true;
+      };
       hardware.graphics = {
         enable = true;
         enable32Bit = true;

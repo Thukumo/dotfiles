@@ -37,7 +37,6 @@
   });
 
   custom = {
-    network.mycelium.enable = true;
     network.cloudflare-warp.enable = true;
     users."tsukumo" = {
       network.dlna = {
@@ -115,7 +114,6 @@
   custom.secrets.systemAgeKey.enable = true;
 
   custom.hardware.disk = {
-    btrfs-autoScrub.enable = true;
     beesd = {
       hashTableSizeMB = 256;
     };
@@ -124,45 +122,7 @@
       swapSize = "12G";
       luks.deviceName = "cryptroot";
     };
-    snapshot.enable = true;
   };
-
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-  # services.pipewire.enable = false;
-  # services.pulseaudio = {
-  #   enable = true;
-  #   package = pkgs.pulseaudioFull;
-  # };
-
-  # Enable automatic login for the user.
-  # services.getty.autologinUser = "tsukumo";
-
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
-
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
-
-  # List services that you want to enable:
-
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
-
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether
-  # networking.firewall.enable = false;
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

@@ -126,7 +126,7 @@ in
         programs.niri.settings.window-rules = [
           {
             matches = [ { app-id = "^xfreerdp[3]?$"; } ];
-            open-on-workspace = "background";
+            open-focused = false;
           }
         ];
 

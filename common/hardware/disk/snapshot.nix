@@ -6,15 +6,14 @@
       default = false;
       description = "Whether to enable btrbk snapshots of /persist";
     };
-    # directory = ?
   };
   config = lib.mkMerge [
     {
       custom.hardware.disk.snapshot.enable = lib.mkDefault (config.custom.hardware.disk.disko != null);
-      # btrbk snapshots are read-only subvolumes and must never be GC'd.
-      custom.impermanence.gc.keep = [ "/persist/.snapshots" ];
     }
     (lib.mkIf config.custom.hardware.disk.snapshot.enable {
+      # btrbk snapshots are read-only subvolumes and must never be GC'd.
+      custom.impermanence.gc.keep = [ "/persist/.snapshots" ];
       # btrbk for /persist
       systemd.tmpfiles.rules = [
         "d /persist/.snapshots 0700 root root -"

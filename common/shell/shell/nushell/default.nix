@@ -34,7 +34,7 @@ in
       };
     };
   };
-  xdg.configFile = {
+  xdg.configFile = lib.mkIf isEnabled {
     "nushell/history.sqlite3".source =
       config.lib.file.mkOutOfStoreSymlink "${config.xdg.stateHome}/nushell/history.sqlite3";
     "nushell/history.sqlite3-wal".source =

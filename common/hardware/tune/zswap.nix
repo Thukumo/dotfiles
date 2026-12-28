@@ -15,10 +15,9 @@
   };
 
   config = lib.mkIf config.custom.hardware.tune.zswap.enable {
-    boot.kernelParams = [
-      "zswap.enabled=1"
-      "zswap.zpool=zsmalloc"
-      "zswap.max_pool_percent=${toString config.custom.hardware.tune.zswap.maxPoolPercent}"
-    ];
+    boot.zswap = {
+      enable = true;
+      maxPoolPercent = config.custom.hardware.tune.zswap.maxPoolPercent;
+    };
   };
 }

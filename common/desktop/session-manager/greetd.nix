@@ -1,7 +1,6 @@
 {
   lib,
   config,
-  desktopLib,
   ...
 }:
 
@@ -18,11 +17,5 @@
             initial_session.command = config.custom.desktop.sessionCommand;
           };
         };
-        security.pam.services.greetd.enableGnomeKeyring = true;
-        home-manager.users = desktopLib.mkHome (_: true) (_user: {
-          home.persistence."/persist".directories = [
-            ".local/share/keyrings"
-          ];
-        });
       };
 }

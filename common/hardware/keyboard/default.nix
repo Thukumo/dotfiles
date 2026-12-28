@@ -23,7 +23,7 @@ in
   config = {
     # for vial
     services.udev.extraRules = lib.mkIf myConfig.vialRule.enable ''
-      KERNEL=="hidraw*", SUBSYSTEM=="hidraw", MODE="0666", TAG+="uaccess", TAG+="udev-acl"
+      KERNEL=="hidraw*", SUBSYSTEM=="hidraw", TAG+="uaccess", TAG+="udev-acl"
     '';
 
     # keyd は SIGTERM を exit(15) として処理する

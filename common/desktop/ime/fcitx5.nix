@@ -34,7 +34,6 @@
             addons = with pkgs; [
               fcitx5-gtk
               fcitx5-skk
-              skkDictionaries.emoji
             ];
             settings = {
               inputMethod = {

@@ -3,11 +3,8 @@ _:
 {
   security.tpm2.enable = false;
 
-  security.sudo-rs.wheelNeedsPassword = false;
-
   custom = {
     network = {
-      mycelium.enable = true;
       cloudflare-warp.enable = true;
       ssh-server.enable = true;
     };
@@ -20,7 +17,6 @@ _:
       account.userConfig.linger = true;
       desktop.enable = false;
       dev = {
-        podman.enable = true;
         opencode.web.enable = true;
         pi.enable = true;
       };

@@ -14,13 +14,9 @@
   };
 
   custom = {
-    security.clamav = {
-      enable = false;
-      realtime.enable = false;
-    };
+    security.clamav.enable = false;
     network = {
       wifi.enable = true;
-      mycelium.enable = true;
       cloudflare-warp.enable = true;
     };
     users."tsukumo" = {
@@ -42,7 +38,6 @@
   custom.secrets.systemAgeKey.enable = true;
 
   custom.hardware.disk = {
-    beesd = null;
     disko = {
       diskName = "/dev/disk/by-id/mmc-064G70_0x432c5b54";
       swapSize = "6G";

@@ -48,17 +48,12 @@
         home.persistence."/persist".directories = [ u.custom.dotfilesPath ];
 
         systemd.user.services.git-pull-dotfiles = {
-          Unit = {
-            Description = "Pull dotfiles repository on login";
-            After = [ "network-online.target" ];
-            Wants = [ "network-online.target" ];
-          };
+          Unit.Description = "Pull dotfiles repository on login";
           Service = {
             Type = "oneshot";
             ExecStart = "${pkgs.git}/bin/git -C %h/${u.custom.dotfilesPath} pull";
             Restart = "on-failure";
             RestartSec = "30s";
-            StartLimitBurst = "10";
             RemainAfterExit = false;
           };
           Install.WantedBy = [ "default.target" ];

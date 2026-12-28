@@ -6,7 +6,6 @@
   # MT7925 (mt7925e) does not survive hibernation resume.
   custom.power.allowHibernate = false;
 
-  security.sudo-rs.wheelNeedsPassword = false;
   custom.hardware.secure-boot.enable = true;
   custom.security.gaze = {
     # このマシンの赤外線カメラ (Realtek Integrated_Webcam_FHD, USB 0bda:558b) は

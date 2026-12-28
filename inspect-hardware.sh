@@ -12,10 +12,17 @@ ssh $SSH_OPTS "$REMOTE" "ls -l /dev/disk/by-id/ | grep -v 'part' | grep 'nvme' |
 
 # 2. GPU Bus IDs (Format: PCI:X:Y:Z)
 echo -e "\n[GPU Bus IDs]"
-ssh $SSH_OPTS "$REMOTE" "lspci | grep -E 'VGA|3D'" | while read -r line; do
-    # Convert 00:02.0 to PCI:0:2:0
-    BUS_ID=$(echo "$line" | awk '{print $1}' | sed -E 's/([0-9a-fA-F]+):([0-9a-fA-F]+)\.([0-9a-fA-F]+)/PCI:\1:\2:\3/' | sed 's/PCI:0000:/PCI:/')
-    echo "$BUS_ID -> $line"
+ssh $SSH_OPTS "$REMOTE" "lspci | grep -E 'VGA|3D'" | while IFS= read -r line; do
+    # Convert [domain:]bus:device.function to PCI:bus:device:function (decimal)
+    slot="${line%% *}"
+    if [[ "$slot" =~ ^([0-9a-fA-F]+:)?([0-9a-fA-F]+):([0-9a-fA-F]+)\.([0-9a-fA-F]+)$ ]]; then
+        bus=$((16#${BASH_REMATCH[2]}))
+        dev=$((16#${BASH_REMATCH[3]}))
+        func=$((16#${BASH_REMATCH[4]}))
+        printf 'PCI:%d:%d:%d -> %s\n' "$bus" "$dev" "$func" "$line"
+    else
+        echo "Unknown PCI slot format: $slot -> $line" >&2
+    fi
 done
 
 # 3. Main Internal Keyboard

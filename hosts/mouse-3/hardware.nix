@@ -5,8 +5,6 @@ _:
   custom.hardware.tune.auto-cpufreq.enable = false;
 
   custom.hardware.disk = {
-    btrfs-autoScrub.enable = true;
-    beesd = null;
     disko = {
       diskName = "/dev/disk/by-id/ata-ADATA_SP550_2G1620018123";
       swapSize = "10G";

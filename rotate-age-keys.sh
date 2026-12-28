@@ -20,6 +20,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
+source "$SCRIPT_DIR/helper/keys-nix.sh"
 
 HOST=""
 USER_NAME=""
@@ -71,6 +72,7 @@ USER_HOME="$(getent passwd "$USER_NAME" | cut -d: -f6)" || USER_HOME=""
 
 STAGE="tmp/rotate-$HOST"
 mkdir -p "$STAGE"
+chmod 700 "$STAGE"
 # /tmp 上の自所有ファイルは root (rekey は sudo 実行) から書けない
 # (fs.protected_regular=1: stickyな /tmp では非所有者の O_CREAT が拒否される)
 # ため、非stickyな $STAGE 内に置く
@@ -91,8 +93,8 @@ trap cleanup EXIT
 KEYGEN=(rage-keygen)
 RAGE=(rage)
 if ! command -v rage >/dev/null 2>&1; then
-  KEYGEN=(nix shell nixpkgs#rage -c rage-keygen)
-  RAGE=(nix shell nixpkgs#rage -c rage)
+  KEYGEN=(nix shell --inputs-from . nixpkgs#rage -c rage-keygen)
+  RAGE=(nix shell --inputs-from . nixpkgs#rage -c rage)
 fi
 
 gen_key() { # $1=out: 既存なら再利用 (リトライ時に鍵ペアを変えない)
@@ -103,43 +105,6 @@ gen_key() { # $1=out: 既存なら再利用 (リトライ時に鍵ペアを変�
     chmod 600 "$1"
     echo "generated: $1"
   fi
-}
-
-sort_keys_nix() { # $1=file: systemKeys / 各ユーザーブロック内のエントリ行をソート (先頭挿入の順序崩れ防止)
-  local file="$1"
-  local tmp
-  tmp="$(mktemp)"
-  local -a buf=()
-  local inblock=0
-  flush() {
-    [[ ${#buf[@]} -gt 0 ]] && printf '%s\n' "${buf[@]}" | LC_ALL=C sort
-    buf=()
-  }
-  {
-    while IFS= read -r line || [[ -n "$line" ]]; do
-      case "$line" in
-        '  systemKeys = {' | '    "'*'" = {')
-          inblock=1
-          printf '%s\n' "$line"
-          ;;
-        '  };' | '    };')
-          flush
-          inblock=0
-          printf '%s\n' "$line"
-          ;;
-        *)
-          if ((inblock)) && [[ "$line" == *'"'* ]]; then
-            buf+=("$line")
-          else
-            printf '%s\n' "$line"
-          fi
-          ;;
-      esac
-    done <"$file"
-    flush
-  } >"$tmp"
-  cat "$tmp" >"$file"
-  rm -f "$tmp"
 }
 
 gen_key "$STAGE/key.txt"
@@ -169,25 +134,11 @@ if [[ "$YES" != 1 ]]; then
 fi
 
 cp keys.nix "$STAGE/keys.nix.bak"
-sed -i "/^    \"$HOST\" = /d" keys.nix
-# shellcheck disable=SC2016
-sed -i '/^  systemKeys = {$/a\    "'"$HOST"'" = "'"$NEW_SYSTEM_PUB"'";' keys.nix
-sed -i "/^    \"$USER_NAME\" = {\$/,/^    }/ { /^      \"$HOST\" = /d }" keys.nix
-# shellcheck disable=SC2016
-sed -i '/^    "'"$USER_NAME"'" = {$/a\      "'"$HOST"'" = "'"$NEW_HOME_PUB"'";' keys.nix
-sort_keys_nix keys.nix
-grep -q "^    \"$HOST\" = \"$NEW_SYSTEM_PUB\";$" keys.nix || {
-  echo "error: keys.nix の systemKeys 更新に失敗しました" >&2
-  exit 1
-}
-grep -q "^      \"$HOST\" = \"$NEW_HOME_PUB\";$" keys.nix || {
-  echo "error: keys.nix の homeKeys 更新に失敗しました (user ブロック '$USER_NAME' がない可能性)" >&2
-  exit 1
-}
+update_keys_nix "$HOST" "$USER_NAME" "$NEW_SYSTEM_PUB" "$NEW_HOME_PUB" || exit 1
 
 [[ -f secrets.nix ]] && cp secrets.nix "$STAGE/secrets.nix.bak"
 nix eval --raw --apply 'x: x.render x.hostsData x.keys' .#genSecrets \
-  | nix shell nixpkgs#nixfmt -c nixfmt - >"$STAGE/secrets.nix.new"
+  | nix shell --inputs-from . nixpkgs#nixfmt -c nixfmt - >"$STAGE/secrets.nix.new"
 mv "$STAGE/secrets.nix.new" secrets.nix
 echo "regenerated secrets.nix"
 
@@ -262,7 +213,10 @@ deploy_one() { # $1=src $2=dest $3=owner-arg("root" or "user")
   local backup
   backup="$STAGE/old-$(basename "$src").bak"
   # shellcheck disable=SC2024 # sudo は読む側のみ。書き先は tmp/ の自所有ファイル
-  if [[ -f "$dest" ]]; then sudo cat "$dest" >"$backup" 2>/dev/null || true; fi
+  if [[ -f "$dest" ]]; then
+    (umask 077; sudo cat "$dest" >"$backup" 2>/dev/null) || true
+    [[ -f "$backup" ]] && chmod 600 "$backup"
+  fi
   if [[ -e "$dest" ]]; then
     # install は unlink→再作成するため、ファイル単位 bind mount が旧 inode
     # (//deleted) を指したままになる。既存ファイルは in-place で上書きする

@@ -479,15 +479,13 @@ build_encode_cmd() {
       filter="libplacebo=w=$TARGET_W:h=$TARGET_H:custom_shader_path=$SHADER_PATH"
       ;;
     cuda)
-      if [[ "$RUN_USED_PIX_FMT" == "p010le" ]]; then
-        pre_filter="format=p010le,hwupload_cuda"
-      else
-        pre_filter="format=nv12,hwupload_cuda"
-      fi
       if [[ "$decode_mode" == "cuda" ]]; then
         ENCODE_ARGS+=(-hwaccel cuda -hwaccel_output_format cuda)
+        filter="scale_cuda=${TARGET_W}:${TARGET_H}:format=${RUN_USED_PIX_FMT}"
+      else
+        pre_filter="format=${RUN_USED_PIX_FMT},hwupload_cuda"
+        filter="${pre_filter},scale_cuda=${TARGET_W}:${TARGET_H}"
       fi
-      filter="${pre_filter},scale_cuda=${TARGET_W}:${TARGET_H}"
       ;;
   esac
 
@@ -591,6 +589,7 @@ finalize_output() {
 process_file() {
   local rel_path="$1"
   local input output temp_output backend_tag shader_tag anime4k_shader
+  local input_dir input_name
   local single_file_mode="${SINGLE_FILE_MODE:-0}"
   if [[ "$BACKEND" == "libplacebo" ]]; then
     anime4k_shader="${ANIME4K_SHADER:-${SHADER_PATH##*/}}"
@@ -603,7 +602,13 @@ process_file() {
 
   if [[ "$single_file_mode" == "1" ]]; then
     input="$INPUT_FILE"
-    output="${input%.*}.${backend_tag}.${input##*.}"
+    input_dir="$(dirname "$input")"
+    input_name="$(basename "$input")"
+    if [[ "$input_name" == *.* ]]; then
+      output="$input_dir/${input_name%.*}.${backend_tag}.${input_name##*.}"
+    else
+      output="$input_dir/${input_name}.${backend_tag}"
+    fi
   else
     input="$IN_DIR/$rel_path"
     if [[ "$rel_path" == *.* ]]; then

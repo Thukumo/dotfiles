@@ -371,7 +371,7 @@ refs_for() {
 failed_files=()
 RAGENIX=(ragenix)
 if ! command -v ragenix >/dev/null 2>&1; then
-  RAGENIX=(nix run nixpkgs#ragenix --)
+  RAGENIX=(nix run --inputs-from "$SCRIPT_DIR" nixpkgs#ragenix --)
 fi
 
 # preflight: 手元の -i で開けなさそうな秘密を試行前に振り分ける。

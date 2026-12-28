@@ -25,7 +25,7 @@ mDNS(Avahi)が動作している環境でないと、installer.localの名前解
 
 ## シークレット管理 (ragenix / age)
 
-`SECRETS.md` は `custom.secrets.access` からホストごとのシークレットアクセスを自動生成した一覧です。手で編集せず、`.nix` 変更時に pre-commit フックが更新します。
+`SECRETS.md` は各ホストの `age.secrets` 宣言からシークレット一覧を自動生成したものです。`.nix`の変更時に pre-commit フックが更新します。
 
 ### 秘密ファイルの作成・編集
 

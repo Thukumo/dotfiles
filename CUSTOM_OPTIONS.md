@@ -250,6 +250,6 @@ Generated on 2026-12-28 21:24:07
       - `files` (Default: `[]`): Additional files to persist for this user
     - **shell**
       - **chat**
-        - `enable` (Default: `true`): Whether to enable chat CLIs (GitHub Copilot CLI / Antigravity CLI) (enabled by default).
+        - `enable` (Default: `true`): Whether to enable Antigravity CLI (enabled by default).
       - **private**
         - `enable` (Default: `false`) (Example: `true`): Whether to enable private shell secrets.

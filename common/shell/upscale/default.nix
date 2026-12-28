@@ -10,8 +10,8 @@
     (pkgs.writeShellApplication {
       name = "upscale";
       runtimeInputs = with pkgs; [
+        coreutils
         fd
-        ffmpeg-full
       ];
       text =
         builtins.replaceStrings

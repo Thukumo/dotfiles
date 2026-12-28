@@ -8,15 +8,14 @@ error() { echo -e "\e[31m[ERROR]\e[0m $*"; exit 1; }
 
 confirm() {
     local prompt="$1"
-    read -p "$prompt (y/N): " -n 1 -r
-    echo
+    read -r -p "$prompt (y/N): " REPLY || true
     [[ ${REPLY:-n} =~ ^[Yy]$ ]]
 }
 
 # --- Tools ---
-SBCTL="sudo nix run nixpkgs#sbctl --"
-TPM2_TOTP="sudo nix run nixpkgs#tpm2-totp --"
-CHATTR="sudo nix shell nixpkgs#e2fsprogs -c chattr"
+SBCTL="sudo nix run --inputs-from . nixpkgs#sbctl --"
+TPM2_TOTP="sudo nix run --inputs-from . nixpkgs#tpm2-totp --"
+CHATTR="sudo nix shell --inputs-from . nixpkgs#e2fsprogs -c chattr"
 
 # --- Functions ---
 
@@ -82,7 +81,7 @@ find_luks_device() {
     # 見つからない場合は fzf で選択
     warn "LUKS デバイスを自動特定できませんでした。"
     local selected
-    selected=$(lsblk -plno NAME,FSTYPE | grep crypto_LUKS | nix run nixpkgs#fzf -- --height 40% --reverse --header "TPM2に登録するLUKSデバイスを選択してください" | awk '{print $1}' || true)
+    selected=$(lsblk -plno NAME,FSTYPE | grep crypto_LUKS | nix run --inputs-from . nixpkgs#fzf -- --height 40% --reverse --header "TPM2に登録するLUKSデバイスを選択してください" | awk '{print $1}' || true)
     if [ -n "$selected" ]; then
         echo "$selected" | sed 's/[^/]*\(\/dev\/.*\)/\1/'
         return 0

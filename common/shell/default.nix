@@ -10,7 +10,7 @@
   options.custom.users = myLib.mkUserOption {
     options.shell = {
       private.enable = lib.mkEnableOption "private shell secrets";
-      chat.enable = myLib.mkEnabledOption "chat CLIs (GitHub Copilot CLI / Antigravity CLI)";
+      chat.enable = myLib.mkEnabledOption "Antigravity CLI";
     };
   };
 
@@ -40,7 +40,6 @@
     ];
 
     nixpkgs.config.allowUnfreePackages = [
-      pkgs.github-copilot-cli.pname
       pkgs.antigravity-cli.pname
     ];
   };

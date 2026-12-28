@@ -10,11 +10,9 @@ _:
     # Treesitter
     treesitter = {
       enable = true;
-      settings = {
-        highlight.enable = true;
-        indent.enable = true;
-        auto_install = false;
-      };
+      highlight.enable = true;
+      indent.enable = true;
+      settings.auto_install = false;
     };
 
     # インクリメント・デクリメント

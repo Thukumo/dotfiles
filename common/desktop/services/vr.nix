@@ -22,15 +22,9 @@
         openFirewall = true;
         config = {
           enable = true;
-          json = {
-            scale = 1.0;
-            framerate = 72;
-            encoders = [
-              {
-                encoder = "nvenc";
-                codec = "hevc";
-              }
-            ];
+          json.encoder = {
+            encoder = "nvenc";
+            codec = "h265";
           };
         };
       };

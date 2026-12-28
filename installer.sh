@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/helper/keys-nix.sh"
+
 BUILD_ON_REMOTE=""
 HOST_NAME=""
 REMOTE=""
@@ -70,24 +73,30 @@ if ! ssh $SSH_OPTS "$REMOTE" exit 2>/dev/null; then
 fi
 
 echo "Using remote: $REMOTE"
-TMP_DIR="tmp"
+mkdir -p "$SCRIPT_DIR/tmp"
+TMP_DIR="$(mktemp -d "$SCRIPT_DIR/tmp/install.XXXXXX")"
 CTL_DIR="$(mktemp -d)"
 SECRETS_OLD="$(mktemp)"
+HW_CONFIG_TMP="$(mktemp "hosts/${HOST_NAME}/.hardware-configuration.nix.XXXXXX")"
+SECRETS_TMP="$(mktemp ".secrets.nix.XXXXXX")"
 # rekey.sh は sudo 実行。sticky な /tmp 直下だと fs.protected_regular で root が書けないため、
 # rotate-age-keys.sh と同様に非stickyな専用ディレクトリに置く
 FAILED_LIST="$CTL_DIR/failed-list"
 
 cleanup() {
   rm -rf "$TMP_DIR" "$CTL_DIR"
-  [[ -n "${SECRETS_OLD:-}" ]] && rm -f "$SECRETS_OLD"
+  if [[ -n "${SECRETS_OLD:-}" ]]; then rm -f "$SECRETS_OLD"; fi
+  if [[ -n "${HW_CONFIG_TMP:-}" ]]; then rm -f "$HW_CONFIG_TMP"; fi
+  if [[ -n "${SECRETS_TMP:-}" ]]; then rm -f "$SECRETS_TMP"; fi
 }
 
 trap cleanup EXIT
 
-rm -rf "$TMP_DIR"
-
 # hardware-configuration はフレーク評価に必要なので先に生成する
-ssh $SSH_OPTS "$REMOTE" "nixos-generate-config --no-filesystems --show-hardware-config" > "hosts/${HOST_NAME}/hardware-configuration.nix"
+ssh $SSH_OPTS "$REMOTE" "nixos-generate-config --no-filesystems --show-hardware-config" > "$HW_CONFIG_TMP"
+chmod 644 "$HW_CONFIG_TMP"
+mv "$HW_CONFIG_TMP" "hosts/${HOST_NAME}/hardware-configuration.nix"
+HW_CONFIG_TMP=""
 git add "hosts/${HOST_NAME}/hardware-configuration.nix"
 
 # ホームキーを配置するユーザー (home-manager のユーザー) を取得する
@@ -97,8 +106,8 @@ USER_GID=$(id -g "$USER_NAME" 2>/dev/null || echo 100)
 
 mkdir -p "$TMP_DIR"/persist/etc/age "$TMP_DIR"/persist/home/"$USER_NAME"/.config/age
 : > "$FAILED_LIST"
-nix shell nixpkgs#rage -c rage-keygen -o "$TMP_DIR"/persist/etc/age/key.txt
-nix shell nixpkgs#rage -c rage-keygen -o "$TMP_DIR"/persist/home/"$USER_NAME"/.config/age/home-manager_key
+nix shell --inputs-from . nixpkgs#rage -c rage-keygen -o "$TMP_DIR"/persist/etc/age/key.txt
+nix shell --inputs-from . nixpkgs#rage -c rage-keygen -o "$TMP_DIR"/persist/home/"$USER_NAME"/.config/age/home-manager_key
 chmod 600 "$TMP_DIR"/persist/etc/age/key.txt "$TMP_DIR"/persist/home/"$USER_NAME"/.config/age/home-manager_key
 chmod 700 "$TMP_DIR"/persist/home/"$USER_NAME"
 
@@ -109,10 +118,7 @@ echo "生成されたシステム公開鍵: $SYSTEM_PUBLIC_KEY"
 echo "生成されたホーム公開鍵: $HOME_PUBLIC_KEY"
 
 # keys.nixに自動追加（既存のキーがあれば削除してから追加）
-sed -i "/^    \"$HOST_NAME\" = /d" keys.nix
-sed -i "/^  systemKeys = {$/a\\    \"$HOST_NAME\" = \"$SYSTEM_PUBLIC_KEY\";" keys.nix
-sed -i "/^      \"$HOST_NAME\" = /d" keys.nix
-sed -i "/^    \"$USER_NAME\" = {$/a\\      \"$HOST_NAME\" = \"$HOME_PUBLIC_KEY\";" keys.nix
+update_keys_nix "$HOST_NAME" "$USER_NAME" "$SYSTEM_PUBLIC_KEY" "$HOME_PUBLIC_KEY" || exit 1
 
 echo "keys.nixに公開鍵を追加しました"
 
@@ -127,7 +133,9 @@ else
   echo "警告: ベースライン (git HEAD の secrets.nix) を取得できないため、全秘密を再暗号化します" >&2
 fi
 nix eval --raw --apply 'x: x.render x.hostsData x.keys' .#genSecrets \
-  | nix shell nixpkgs#nixfmt -c nixfmt - > secrets.nix
+  | nix shell --inputs-from . nixpkgs#nixfmt -c nixfmt - > "$SECRETS_TMP"
+mv "$SECRETS_TMP" secrets.nix
+SECRETS_TMP=""
 
 LOCAL_KEY_ARGS=()
 if [[ -f "/etc/age/key.txt" ]]; then
@@ -165,7 +173,7 @@ if ! sudo ./rekey.sh "${BASELINE_ARGS[@]}" --failed-out "$FAILED_LIST" "${LOCAL_
   unresolved=()
   RAGE=(rage)
   if ! command -v rage >/dev/null 2>&1; then
-    RAGE=(nix shell nixpkgs#rage -c rage)
+    RAGE=(nix shell --inputs-from . nixpkgs#rage -c rage)
   fi
   while IFS= read -r f; do
     [[ -n "$f" ]] || continue

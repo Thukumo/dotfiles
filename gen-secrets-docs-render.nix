@@ -4,18 +4,7 @@
 hostsData:
 
 let
-  repoPrefix = toString self + "/";
-
-  # flake ソースは /nix/store/...-source にコピーされるので、self を基準に相対化する
-  rel =
-    f:
-    let
-      s = toString f;
-    in
-    if lib.hasPrefix repoPrefix s then
-      lib.removePrefix repoPrefix s
-    else
-      throw "secret file outside repo: ${s}";
+  inherit ((import ./gen-secrets-common.nix { inherit lib self; })) rel;
 
   empty = "—";
 

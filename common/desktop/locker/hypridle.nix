@@ -9,10 +9,10 @@
   home-manager.users = desktopLib.mkHome (user: user.custom.desktop.locker != null) (
     user: _: {
       home.shellAliases = {
-        insomnia = "touch /tmp/no-suspend";
-        sleepy = "rm -f /tmp/no-suspend";
-        awake = "touch /tmp/no-lock";
-        asleep = "rm -f /tmp/no-lock";
+        insomnia = "touch \"$XDG_RUNTIME_DIR/no-suspend\"";
+        sleepy = "rm -f \"$XDG_RUNTIME_DIR/no-suspend\"";
+        awake = "touch \"$XDG_RUNTIME_DIR/no-lock\"";
+        asleep = "rm -f \"$XDG_RUNTIME_DIR/no-lock\"";
       };
 
       services.hypridle = {
@@ -30,15 +30,15 @@
           listener = [
             {
               timeout = 300; # 5min
-              on-timeout = "[ ! -f /tmp/no-lock ] && loginctl lock-session";
+              on-timeout = "[ ! -f \"$XDG_RUNTIME_DIR/no-lock\" ] && loginctl lock-session";
             }
             {
               timeout = 330; # 5.5min
-              on-timeout = "[ ! -f /tmp/no-lock ] && niri msg action power-off-monitors";
+              on-timeout = "[ ! -f \"$XDG_RUNTIME_DIR/no-lock\" ] && niri msg action power-off-monitors";
             }
             {
               timeout = 600; # 10min
-              on-timeout = "[ ! -f /tmp/no-suspend ] && [ ! -f /tmp/no-lock ] && systemctl ${config.custom.power.sleepAction}";
+              on-timeout = "[ ! -f \"$XDG_RUNTIME_DIR/no-suspend\" ] && [ ! -f \"$XDG_RUNTIME_DIR/no-lock\" ] && systemctl ${config.custom.power.sleepAction}";
             }
           ];
         };

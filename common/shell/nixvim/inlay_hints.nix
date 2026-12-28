@@ -4,9 +4,10 @@ _: {
       event = [ "LspAttach" ];
       pattern = [ "*" ];
       callback.__raw = ''
-        function()
+        function(args)
+          local buf = args.buf
           vim.defer_fn(function()
-            vim.lsp.inlay_hint.enable(true, { bufnr = 0 })
+            vim.lsp.inlay_hint.enable(true, { bufnr = buf })
           end, 500)
         end
       '';
