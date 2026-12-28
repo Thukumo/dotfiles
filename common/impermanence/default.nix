@@ -316,6 +316,7 @@ in
       )
       ++ [
         "d /var/lib/private 0700 root root -"
+        "d /persist/var/lib/private 0700 root root -"
       ];
 
     boot.initrd.systemd.services.rollback = lib.mkIf (diskoCfg != null) {
