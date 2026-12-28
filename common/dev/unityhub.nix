@@ -6,6 +6,14 @@
   ...
 }:
 
+let
+  # Unity の配布サーバは HTTP/2 で途中停止しやすいので HTTP/1.1 に固定する
+  unityhub = pkgs.unityhub.overrideAttrs (old: {
+    src = old.src.overrideAttrs (_: {
+      curlOptsList = [ "--http1.1" ];
+    });
+  });
+in
 {
   options.custom.users = myLib.mkUserOption {
     options.dev.unityhub.enable = lib.mkEnableOption "Unity Hub";
