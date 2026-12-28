@@ -30,6 +30,9 @@
         systemd.user.services.podman-auto-update = {
           overrideStrategy = "asDropinIfExists";
           unitConfig.X-OnlyManualStart = true;
+          # NixOS側のデフォルトPATHがhome-manager側の/run/wrappers/bin入りPATHを上書きし、
+          # rootless podmanがnewuidmapを見つけられなくなるのを防ぐ
+          enableDefaultPath = false;
         };
 
         home-manager.users =
