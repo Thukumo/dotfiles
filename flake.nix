@@ -16,6 +16,11 @@
 
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     #nowplayingと同じ理由
     bootvine.url = "git+https://codeberg.org/wvhulle/bootvine?ref=refs/tags/v0.5.0";
 

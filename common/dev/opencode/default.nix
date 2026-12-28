@@ -3,6 +3,7 @@
   myLib,
   config,
   pkgs,
+  inputs,
   ...
 }:
 let
@@ -126,6 +127,9 @@ in
 
         programs.opencode = {
           enable = true;
+          # nixpkgs の opencode 2.6.7 は --skip-web-ui でビルドされ Web UI が無いため、
+          # Web UI 同梱の公式リリースバイナリを提供する llm-agents を使う
+          package = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode;
           # OpenCode 2 は cli.json を TUI から書き換えるため、宣言設定は
           # home-manager-cli.json / OPENCODE_CLI_CONFIG_CONTENT 側に逃がす。
           mutableSettings = true;
