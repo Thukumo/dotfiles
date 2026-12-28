@@ -1,5 +1,5 @@
 # Custom Options Tree
-Generated on 2026-12-18 02:18:07
+Generated on 2026-12-28 21:24:07
 
 - **custom**
   - `defaultUser` (Default: `"tsukumo"`): Default user for desktop sessions and host-level user services
@@ -114,7 +114,7 @@ Generated on 2026-12-18 02:18:07
     - **bootvine**
       - `startAfterUnlock` (Default: `true`): Start bootvine in the initrd only after cryptsetup.target, so the TPM2 TOTP and LUKS prompt stay on the normal console. Defaults to on when TPM2 TOTP is enabled. 
     - **plymouth**
-      - `packages` (Default: `["/nix/store/5g8q6lhz71cl7vmykyyk52pn673hmb4j-hellonavi"]`): Extra Plymouth theme packages
+      - `packages` (Default: `["/nix/store/mnw16b0zyd464gf09rn21dmr8cy8n550-hellonavi"]`): Extra Plymouth theme packages
       - `theme` (Default: `"hellonavi"`): Plymouth theme name
   - **users** (User Options)
     - **account**
@@ -217,7 +217,7 @@ Generated on 2026-12-18 02:18:07
         - `mlock` (Default: `true`): Force system to keep model in RAM rather than swapping or compressing.
         - `models` (Default: `[]`): Models to serve ("owner/repo/file.gguf" or submodule)
         - `openclSupport` (Default: `false`) (Example: `true`): Whether to enable OpenCL GPU acceleration.
-        - `package` (Default: `"/nix/store/q8qam734nmwrrvn6dm550wgy210hybwn-llama-cpp-1.1.1"`): llama-cpp package to use
+        - `package` (Default: `"/nix/store/2nppx4cwjfmxr1c3y1fxmx4j9ajq56pa-llama-cpp-1.2.0"`): llama-cpp package to use
         - `port` (Default: `11434`): Port of the llama-server
         - `prismFork` (Default: `false`) (Example: `true`): Whether to enable PrismML fork of llama-cpp (required for Ternary Bonsai 2 PTQ1_0/PQ2_0).
         - `rocmSupport` (Default: `false`) (Example: `true`): Whether to enable ROCm GPU acceleration.

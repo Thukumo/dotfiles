@@ -16,10 +16,8 @@
 
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    bootvine = {
-      url = "git+https://codeberg.org/wvhulle/bootvine?ref=refs/tags/v0.1.5";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    #nowplayingと同じ理由
+    bootvine.url = "git+https://codeberg.org/wvhulle/bootvine?ref=refs/tags/v0.5.0";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -38,10 +36,8 @@
 
     nixvim.url = "github:nix-community/nixvim";
 
-    gaze = {
-      url = "github:GunduLabs/gaze";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    #nowplayingと同じ理由
+    gaze.url = "github:GunduLabs/gaze";
 
     niri = {
       url = "github:sodiboo/niri-flake";
@@ -105,15 +101,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nowplaying = {
-      url = "github:Thukumo/nowplaying";
-      # nixpkgsの更新する度にビルド発生するのダルい
-    };
+    # nixpkgsの更新する度にビルド発生するのダルい
+    nowplaying.url = "github:Thukumo/nowplaying";
 
-    blog = {
-      url = "github:Thukumo/blog";
-      # wasm-bindgen-cliあるから"nixpkgs"をfollowすると多分壊れる
-    };
+    # wasm-bindgen-cliあるから"nixpkgs"をfollowすると多分壊れる
+    blog.url = "github:Thukumo/blog";
   };
 
   outputs =
