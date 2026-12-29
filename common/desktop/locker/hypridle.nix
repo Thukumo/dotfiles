@@ -9,10 +9,10 @@
   home-manager.users = desktopLib.mkHome (user: user.custom.desktop.locker != null) (
     user: _: {
       home.shellAliases = {
-        insomnia = "touch \"$XDG_RUNTIME_DIR/no-suspend\"";
-        sleepy = "rm -f \"$XDG_RUNTIME_DIR/no-suspend\"";
-        awake = "touch \"$XDG_RUNTIME_DIR/no-lock\"";
-        asleep = "rm -f \"$XDG_RUNTIME_DIR/no-lock\"";
+        insomnia = "sh -c 'touch \"$XDG_RUNTIME_DIR/no-suspend\"'";
+        sleepy = "sh -c 'rm -f \"$XDG_RUNTIME_DIR/no-suspend\"'";
+        awake = "sh -c 'touch \"$XDG_RUNTIME_DIR/no-lock\"'";
+        asleep = "sh -c 'rm -f \"$XDG_RUNTIME_DIR/no-lock\"'";
       };
 
       services.hypridle = {
