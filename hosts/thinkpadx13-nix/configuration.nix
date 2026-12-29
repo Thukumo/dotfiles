@@ -114,9 +114,9 @@
   custom.secrets.systemAgeKey.enable = true;
 
   custom.hardware.disk = {
-    beesd = {
-      hashTableSizeMB = 256;
-    };
+    # beesd = {
+    #   hashTableSizeMB = 256;
+    # };
     disko = {
       diskName = "/dev/disk/by-id/nvme-SKHynix_HFS256GD9TNI-L2B0B_NY06N11541090762N";
       swapSize = "12G";
