@@ -7,13 +7,13 @@
       format = "$all$custom$character";
       custom = {
         awake = {
-          when = "test -f /tmp/no-lock";
+          when = "test -f \"$XDG_RUNTIME_DIR/no-lock\"";
           symbol = "☀️ ";
           style = "bold yellow";
           format = "[$symbol]($style)";
         };
         insomnia = {
-          when = "test -f /tmp/no-suspend -a ! -f /tmp/no-lock";
+          when = "test -f \"$XDG_RUNTIME_DIR/no-suspend\" -a ! -f \"$XDG_RUNTIME_DIR/no-lock\"";
           symbol = "🌙 ";
           style = "bold blue";
           format = "[$symbol]($style)";
