@@ -88,7 +88,6 @@ in
       user:
       {
         lib,
-        config,
         ...
       }:
       let
@@ -112,21 +111,21 @@ in
         };
 
         systemd.user.services.opencode-web = lib.mkIf user.custom.dev.opencode.web.enable {
-          Unit = {
-            Description = "opencode web server";
-            After = [ "agenix.service" ];
-          };
-          Service = {
-            ExecStart = "${config.programs.opencode.package}/bin/opencode serve --hostname 127.0.0.1 --port ${toString user.custom.dev.opencode.web.port}";
-            EnvironmentFile = [ "%t/agenix/opencode_web_password" ];
-            Restart = "on-failure";
-            RestartSec = "5";
-          };
-          Install.WantedBy = [ "default.target" ];
+          Unit.After = [ "agenix.service" ];
+          Service.EnvironmentFile = [ "%t/agenix/opencode_web_password" ];
         };
 
         programs.opencode = {
           enable = true;
+          web = {
+            enable = user.custom.dev.opencode.web.enable;
+            extraArgs = [
+              "--hostname"
+              "127.0.0.1"
+              "--port"
+              (toString user.custom.dev.opencode.web.port)
+            ];
+          };
           # nixpkgs の opencode 2.6.7 は --skip-web-ui でビルドされ Web UI が無いため、
           # Web UI 同梱の公式リリースバイナリを提供する llm-agents を使う
           package = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode;
