@@ -2,7 +2,6 @@
   lib,
   myLib,
   config,
-  pkgs,
   ...
 }:
 
@@ -10,7 +9,6 @@
   options.custom.users = myLib.mkUserOption {
     options.shell = {
       private.enable = lib.mkEnableOption "private shell secrets";
-      chat.enable = myLib.mkEnabledOption "Antigravity CLI";
     };
   };
 
@@ -37,10 +35,6 @@
         };
         home.persistence."/persist".files = [ ".config/age/home-manager_key" ];
       })
-    ];
-
-    nixpkgs.config.allowUnfreePackages = [
-      pkgs.antigravity-cli.pname
     ];
   };
 }

@@ -26,9 +26,9 @@ in
     keys.systemKeys."backup-pixel9a"
   ];
 
-  # common/dev/opencode/auth_tsukumo.age
+  # common/dev/agents/opencode/auth_tsukumo.age
   #   referenced by: tsukumo@16x-aurora, tsukumo@mouse-3, tsukumo@thinkpadx13-nix, tsukumo@yoga-book
-  "common/dev/opencode/auth_tsukumo.age".publicKeys = [
+  "common/dev/agents/opencode/auth_tsukumo.age".publicKeys = [
     keys.homeKeys."tsukumo"."16x-aurora"
     keys.homeKeys."tsukumo"."mouse-3"
     keys.homeKeys."tsukumo"."thinkpadx13-nix"
@@ -36,9 +36,9 @@ in
     keys.systemKeys."backup-pixel9a"
   ];
 
-  # common/dev/opencode/opencode-web-password.age
+  # common/dev/agents/opencode/opencode-web-password.age
   #   referenced by: tsukumo@mouse-3
-  "common/dev/opencode/opencode-web-password.age".publicKeys = [
+  "common/dev/agents/opencode/opencode-web-password.age".publicKeys = [
     keys.homeKeys."tsukumo"."mouse-3"
     keys.systemKeys."backup-pixel9a"
   ];

@@ -1,5 +1,5 @@
 # Custom Options Tree
-Generated on 2026-12-28 21:24:07
+Generated on 2026-12-31 21:43:27
 
 - **custom**
   - `defaultUser` (Default: `"tsukumo"`): Default user for desktop sessions and host-level user services
@@ -204,8 +204,8 @@ Generated on 2026-12-28 21:24:07
         - `username` (Default: `"MyWindowsUser"`): Windows username
         - `version` (Default: `"11"`): Windows version (e.g. 10, 11, tiny11)
     - **dev**
-      - **antigravity**
-        - `enable` (Default: `false`) (Example: `true`): Whether to enable Google Antigravity.
+      - **agy**
+        - `enable` (Default: `true`): Whether to enable agy (Antigravity CLI) (enabled by default).
       - **gns3**
         - `enable` (Default: `false`) (Example: `true`): Whether to enable gns3.
       - **llama**
@@ -249,7 +249,5 @@ Generated on 2026-12-28 21:24:07
       - `directories` (Default: `[]`): Additional directories to persist for this user
       - `files` (Default: `[]`): Additional files to persist for this user
     - **shell**
-      - **chat**
-        - `enable` (Default: `true`): Whether to enable Antigravity CLI (enabled by default).
       - **private**
         - `enable` (Default: `false`) (Example: `true`): Whether to enable private shell secrets.
