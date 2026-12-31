@@ -9,15 +9,15 @@ let
   # デスクトップ操作MCP。
   computerUseLinux = pkgs.stdenvNoCC.mkDerivation {
     pname = "computer-use-linux";
-    version = "0.7.67";
+    version = "0.7.81";
 
     src = pkgs.fetchurl {
-      url = "https://github.com/agent-sh/computer-use-linux/releases/download/v0.7.67/computer-use-linux-x86_64-unknown-linux-musl";
-      hash = "sha256-F/NfNtk7vWIFR31UIKq1b4w/usfw+kExQisa6O3oUro=";
+      url = "https://github.com/agent-sh/computer-use-linux/releases/download/v0.7.81/computer-use-linux-x86_64-unknown-linux-musl";
+      hash = "sha256-NQlAsV6hcbZPsiuXvQ2QW66MT2TW3dg5sT7XUqkE5P4=";
     };
     indicator = pkgs.fetchurl {
-      url = "https://github.com/agent-sh/computer-use-linux/releases/download/v0.7.67/computer-use-linux-indicator-x86_64-unknown-linux-musl";
-      hash = "sha256-K8W7qhh9RMth1gjncyRD4Yg2n/ZhWJxB7Y3lWjKWYa4=";
+      url = "https://github.com/agent-sh/computer-use-linux/releases/download/v0.7.81/computer-use-linux-indicator-x86_64-unknown-linux-musl";
+      hash = "sha256-4Ov9PF6F424wAsT/LAckJLyV/+p+47L9FJlF/s1Zjso=";
     };
 
     dontUnpack = true;
