@@ -29,6 +29,8 @@
           allowNonWorkspaceAccess = true;
           model = "Gemini Neon (XHigh)";
           showThinking = true;
+          # OpenCode の既定 allow 寄りに合わせる（ask/deny ルールは有効のまま）
+          toolPermission = "always-proceed";
           usageIndicators = [
             "context"
             "quota"
