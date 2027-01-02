@@ -24,6 +24,9 @@
         extraEnv = {
           MANGOHUD = true;
           PROTON_ENABLE_NVAPI = 1;
+          # Wine 11 の IME が fcitx5 の XIM 経由でゲームの英字キーを VK_PROCESSKEY に
+          # 置き換えてしまうため、Steam とゲームでは XIM を使わない
+          XMODIFIERS = "";
         };
       };
     };
